@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KelasKu — Manajemen Tugas & PR</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== HALAMAN LOGIN ===== -->
+  <div id="loginPage" class="page active">
+    <div class="login-bg">
+      <div class="login-blob blob-1"></div>
+      <div class="login-blob blob-2"></div>
+      <div class="login-blob blob-3"></div>
+    </div>
+    <div class="login-container">
+      <div class="login-brand">
+        <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h1>KelasKu</h1>
+        <p>Platform manajemen tugas & PR kelas digital</p>
+      </div>
+      <div class="login-card">
+        <h2>Masuk ke Akun</h2>
+        <p class="login-sub">Silakan masuk untuk melanjutkan</p>
+        <div id="loginError" class="alert alert-error hidden">
+          <i class="fas fa-circle-exclamation"></i> <span></span>
+        </div>
+        <div class="form-group">
+          <label>Username</label>
+          <div class="input-wrap">
+            <i class="fas fa-user"></i>
+            <input type="text" id="loginUsername" placeholder="Masukkan username" autocomplete="off"
+              onkeydown="if(event.key==='Enter')handleLogin()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="loginPassword" placeholder="Masukkan password"
+              onkeydown="if(event.key==='Enter')handleLogin()" />
+            <button class="toggle-pass" onclick="togglePassword()" type="button"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <button class="btn-primary btn-full" onclick="handleLogin()">
+          <span>Masuk</span> <i class="fas fa-arrow-right"></i>
+        </button>
+        <div class="login-switch">
+          <p>Belum punya akun? <a href="#" onclick="showSignup()">Daftar sekarang</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HALAMAN SIGN UP ===== -->
+  <div id="signupPage" class="page">
+    <div class="login-bg">
+      <div class="login-blob blob-1"></div>
+      <div class="login-blob blob-2"></div>
+      <div class="login-blob blob-3"></div>
+    </div>
+    <div class="login-container">
+      <div class="login-brand">
+        <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h1>KelasKu</h1>
+        <p>Buat akun baru untuk mulai menggunakan KelasKu</p>
+      </div>
+      <div class="login-card">
+        <!-- Pilih role -->
+        <div class="signup-role-tabs">
+          <button class="role-tab active" id="roleTabSiswa" onclick="switchSignupRole('siswa')">
+            <i class="fas fa-user-graduate"></i> Siswa
+          </button>
+          <button class="role-tab" id="roleTabGuru" onclick="switchSignupRole('guru')">
+            <i class="fas fa-chalkboard-teacher"></i> Guru / Admin
+          </button>
+        </div>
+
+        <div id="signupError" class="alert alert-error hidden">
+          <i class="fas fa-circle-exclamation"></i> <span></span>
+        </div>
+        <div id="signupSuccess" class="alert alert-success hidden">
+          <i class="fas fa-check-circle"></i> <span></span>
+        </div>
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <div class="input-wrap">
+            <i class="fas fa-id-card"></i>
+            <input type="text" id="signupNama" placeholder="Masukkan nama lengkap" autocomplete="off" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Username</label>
+          <div class="input-wrap">
+            <i class="fas fa-user"></i>
+            <input type="text" id="signupUsername" placeholder="Buat username unik (tanpa spasi)" autocomplete="off" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="signupPassword" placeholder="Buat password (min. 6 karakter)" />
+            <button class="toggle-pass" onclick="togglePasswordSignup()" type="button"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <!-- Kode khusus guru -->
+        <div class="form-group hidden" id="guruKodeWrap">
+          <label>Kode Guru <span class="req">*</span></label>
+          <div class="input-wrap">
+            <i class="fas fa-shield-halved"></i>
+            <input type="password" id="guruKode" placeholder="Masukkan kode khusus guru" />
+          </div>
+          <small class="form-hint"><i class="fas fa-info-circle"></i> Kode: <code>-</code></small>
+        </div>
+        <button class="btn-primary btn-full" onclick="handleSignup()">
+          <span id="signupBtnText">Daftar sebagai Siswa</span> <i class="fas fa-user-plus"></i>
+        </button>
+        <div class="login-switch">
+          <p>Sudah punya akun? <a href="#" onclick="showLogin()">Masuk di sini</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== APLIKASI UTAMA ===== -->
+  <div id="appPage" class="page">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-mini">
+          <div class="brand-icon-sm"><i class="fas fa-graduation-cap"></i></div>
+          <span>KelasKu</span>
+        </div>
+        <button class="sidebar-close" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="user-info">
+        <div class="user-avatar" id="sidebarAvatar">A</div>
+        <div>
+          <div class="user-name" id="sidebarName">Nama User</div>
+          <div class="user-role-badge" id="sidebarRole">Admin</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="dashboard" onclick="navigateTo('dashboard',this)">
+          <i class="fas fa-home"></i> <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-section="tugas" onclick="navigateTo('tugas',this)">
+          <i class="fas fa-tasks"></i> <span>Semua Tugas</span>
+          <span class="nav-badge" id="tugasBadge" style="display:none">0</span>
+        </a>
+        <a href="#" class="nav-item admin-only" data-section="buat" onclick="navigateTo('buat',this)">
+          <i class="fas fa-plus-circle"></i> <span>Buat Tugas</span>
+        </a>
+        <a href="#" class="nav-item" data-section="leaderboard" onclick="navigateTo('leaderboard',this)">
+          <i class="fas fa-trophy"></i> <span>Leaderboard</span>
+        </a>
+        <a href="#" class="nav-item admin-only" data-section="laporan" onclick="navigateTo('laporan',this)">
+          <i class="fas fa-chart-bar"></i> <span>Laporan</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <!-- Indikator real-time -->
+        <div class="realtime-bar">
+          <span class="rt-dot"></span>
+          <span id="rtLabel">Sinkronisasi aktif</span>
+        </div>
+        <button class="btn-logout" onclick="handleLogout()">
+          <i class="fas fa-sign-out-alt"></i> Keluar
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <main class="main-content">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="topbar-search">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Cari tugas..." oninput="filterTugas()" />
+        </div>
+        <div class="topbar-right">
+          <button class="notif-btn" onclick="toggleNotif()" id="notifBtn">
+            <i class="fas fa-bell"></i>
+            <span class="notif-dot" id="notifDot"></span>
+          </button>
+          <div class="topbar-avatar" id="topbarAvatar">A</div>
+        </div>
+      </header>
+
+      <!-- PANEL NOTIFIKASI -->
+      <div class="notif-panel hidden" id="notifPanel">
+        <div class="notif-header">
+          <span>Notifikasi</span>
+          <button onclick="clearNotif()"><i class="fas fa-check-double"></i> Tandai semua</button>
+        </div>
+        <div id="notifList" class="notif-list"></div>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar" id="filterBar" style="display:none">
+        <div class="filter-chips">
+          <button class="chip active" onclick="setFilter('semua',this)">Semua</button>
+          <button class="chip" onclick="setFilter('belum',this)">Belum Dikerjakan</button>
+          <button class="chip" onclick="setFilter('proses',this)">Sedang Dikerjakan</button>
+          <button class="chip" onclick="setFilter('selesai',this)">Sudah Dikumpulkan</button>
+        </div>
+        <select id="filterMapel" onchange="filterTugas()" class="select-filter">
+          <option value="">Semua Mapel</option>
+        </select>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section id="section-dashboard" class="section active">
+        <div class="section-header">
+          <h2 id="dashGreeting">Selamat Datang!</h2>
+          <p id="dashSub">Ringkasan aktivitas hari ini</p>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div id="progressSection" class="card progress-card hidden">
+          <h3><i class="fas fa-chart-line"></i> Progress Tugas Kamu</h3>
+          <div class="progress-wrap">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+            <span id="progressText">0%</span>
+          </div>
+          <p id="progressDesc"></p>
+        </div>
+        <div class="card">
+          <div class="card-header-row">
+            <h3><i class="fas fa-fire"></i> Tugas Mendekati Deadline</h3>
+            <button class="btn-link" onclick="navigateTo('tugas',null)">Lihat semua →</button>
+          </div>
+          <div id="urgentTugas" class="task-list-mini"></div>
+        </div>
+        <div class="card admin-only hidden" id="adminSubmitCard">
+          <div class="card-header-row">
+            <h3><i class="fas fa-users"></i> Status Pengumpulan Siswa</h3>
+          </div>
+          <div id="adminSubmitTable"></div>
+        </div>
+      </section>
+
+      <!-- SEMUA TUGAS -->
+      <section id="section-tugas" class="section">
+        <div class="section-header">
+          <h2>Semua Tugas</h2>
+          <p>Daftar tugas yang tersedia</p>
+        </div>
+        <div id="tugasList" class="tasks-grid"></div>
+        <div id="tugasEmpty" class="empty-state hidden">
+          <i class="fas fa-inbox"></i><p>Tidak ada tugas yang ditemukan</p>
+        </div>
+      </section>
+
+      <!-- BUAT TUGAS -->
+      <section id="section-buat" class="section">
+        <div class="section-header">
+          <h2>Buat Tugas Baru</h2>
+          <p>Tambahkan tugas untuk siswa</p>
+        </div>
+        <div class="card form-card">
+          <div class="form-grid">
+            <div class="form-group col-2">
+              <label>Judul Tugas <span class="req">*</span></label>
+              <input type="text" id="formJudul" placeholder="Contoh: Latihan Soal Matematika Bab 3" />
+            </div>
+            <div class="form-group">
+              <label>Mata Pelajaran <span class="req">*</span></label>
+              <select id="formMapel">
+                <option value="">Pilih mata pelajaran</option>
+                <option>Matematika</option><option>Bahasa Indonesia</option>
+                <option>IPA</option><option>IPS</option><option>Bahasa Inggris</option>
+                <option>PKN</option><option>Agama</option><option>Seni Budaya</option>
+                <option>Penjaskes</option><option>TIK</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Deadline <span class="req">*</span></label>
+              <input type="datetime-local" id="formDeadline" />
+            </div>
+            <div class="form-group col-2">
+              <label>Deskripsi Tugas <span class="req">*</span></label>
+              <textarea id="formDeskripsi" rows="4" placeholder="Jelaskan instruksi tugas secara detail..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Jenis Tugas</label>
+              <select id="formJenis">
+                <option value="individu">Individu</option>
+                <option value="kelompok">Kelompok</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Poin Tugas</label>
+              <input type="number" id="formPoin" value="10" min="1" max="100" />
+            </div>
+          </div>
+          <div id="formError" class="alert alert-error hidden"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+          <div id="formSuccess" class="alert alert-success hidden"><i class="fas fa-check-circle"></i> <span></span></div>
+          <div class="form-actions">
+            <button class="btn-secondary" onclick="resetForm()"><i class="fas fa-undo"></i> Reset</button>
+            <button class="btn-primary" onclick="buatTugas()"><i class="fas fa-save"></i> Simpan Tugas</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEADERBOARD -->
+      <section id="section-leaderboard" class="section">
+        <div class="section-header">
+          <h2><i class="fas fa-trophy"></i> Leaderboard</h2>
+          <p>Siswa paling rajin mengumpulkan tugas</p>
+        </div>
+        <div id="leaderboardList" class="leaderboard-list"></div>
+      </section>
+
+      <!-- LAPORAN -->
+      <section id="section-laporan" class="section">
+        <div class="section-header">
+          <h2><i class="fas fa-chart-bar"></i> Laporan & Statistik</h2>
+          <p>Pantau aktivitas pengumpulan tugas siswa</p>
+        </div>
+        <div id="laporanContent"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL DETAIL TUGAS -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal" id="modalDetail">
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL KICK SISWA -->
+  <div class="modal-overlay hidden" id="kickModal">
+    <div class="modal kick-modal">
+      <div class="kick-modal-icon"><i class="fas fa-user-times"></i></div>
+      <h3>Hapus Siswa dari Kelas?</h3>
+      <p>Kamu akan menghapus akun:</p>
+      <div class="kick-target-info">
+        <strong id="kickNama"></strong>
+        <span id="kickUsername"></span>
+      </div>
+      <p class="kick-warning">Semua data pengumpulan tugas siswa ini akan ikut terhapus dan tidak bisa dikembalikan.</p>
+      <input type="hidden" id="kickTargetId" />
+      <div class="kick-modal-actions">
+        <button class="btn-secondary" onclick="tutupKickModal()"><i class="fas fa-times"></i> Batal</button>
+        <button class="btn-danger" onclick="eksekusiKick()"><i class="fas fa-user-times"></i> Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI CHATBOT -->
+  <div class="chatbot-wrap">
+    <div class="chatbot-box hidden" id="chatbotBox">
+      <div class="chatbot-header">
+        <div class="chatbot-avatar"><i class="fas fa-robot"></i></div>
+        <div>
+          <div class="chatbot-name">Asisten KelasKu</div>
+          <div class="chatbot-status">● Online</div>
+        </div>
+        <button onclick="toggleChat()" class="chatbot-close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="chatbot-messages" id="chatMessages">
+        <div class="chat-msg bot">
+          <div class="chat-bubble">Halo! Saya asisten KelasKu 🎓<br>Ada yang bisa saya bantu?<br><br>
+          Coba tanya:<br>• "Tugas apa hari ini?"<br>• "Berapa tugas belum selesai?"<br>• "Siapa yang belum kumpul?"</div>
+        </div>
+      </div>
+      <div class="chatbot-input-wrap">
+        <input type="text" id="chatInput" placeholder="Ketik pertanyaan..."
+          onkeydown="if(event.key==='Enter')sendChat()" />
+        <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+    <button class="chatbot-toggle" onclick="toggleChat()">
+      <i class="fas fa-robot"></i><span class="chatbot-label">AI</span>
+    </button>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- TIDAK ADA socket.io — pure frontend -->
+  <script src="app.js"></script>
+</body>
+</html>
